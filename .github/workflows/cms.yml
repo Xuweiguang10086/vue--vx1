@@ -1,4 +1,4 @@
-name: CMS
+name: vue--vx1
 
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
         run: |
           export PATH=/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:$PATH
           
-          CACHE_DIR="/tmp/cms_deploy_cache"
+          CACHE_DIR="/tmp/cms_deploy_cache_vx"
           mkdir -p $CACHE_DIR
           OLD_FINGERPRINT="$CACHE_DIR/last_src_md5.txt"
           
@@ -85,9 +85,9 @@ jobs:
               REL_DIR="/app/vue--vx1/releases/${{ github.sha }}"
               sudo mkdir -p $REL_DIR
               sudo cp target/*.jar $REL_DIR/my-cms.jar
-              sudo ln -snf $REL_DIR/my-cms.jar /app/cms/current.jar
+              sudo ln -snf $REL_DIR/my-cms.jar /app/vue--vx1/current.jar
               cd /app/cms/releases && ls -t | tail -n +6 | xargs sudo rm -rf 2>/dev/null || true
-              sudo systemctl restart cms
+              sudo systemctl restart vue--vx1
               for i in {1..10}; do
                 if ss -tuln | grep -q :8084; then echo "Service UP!"; exit 0; fi
                 sleep 3
