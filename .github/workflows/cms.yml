@@ -82,7 +82,7 @@ jobs:
           export PATH=/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:$PATH
           if [ -f "./RUN_MAVEN_BUILD" ]; then
               echo "Action: Full Versioned Deploy"
-              REL_DIR="/app/cms/releases/${{ github.sha }}"
+              REL_DIR="/app/vue--vx1/releases/${{ github.sha }}"
               sudo mkdir -p $REL_DIR
               sudo cp target/*.jar $REL_DIR/my-cms.jar
               sudo ln -snf $REL_DIR/my-cms.jar /app/cms/current.jar
