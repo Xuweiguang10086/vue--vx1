@@ -9,7 +9,6 @@ public class Test {
 
 
 
-
 @GetMapping("/test")
     public String test(){
     return "test";
